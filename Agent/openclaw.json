@@ -1,0 +1,57 @@
+{
+  "agents": {
+    "defaults": {
+      "model": { "primary": "amazon-bedrock/us.anthropic.claude-sonnet-4-6" }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "name": "Justin",
+        "workspace": "./workspace",
+        "subagents": {
+          "allowAgents": ["creator", "canmou", "yunying", "jinhualv", "jiaoyiguan", "shequguan"]
+        }
+      },
+      {
+        "id": "creator",
+        "name": "笔杆子",
+        "workspace": "./workspace-creator"
+      },
+      {
+        "id": "canmou",
+        "name": "参谋",
+        "workspace": "./workspace-canmou"
+      },
+      {
+        "id": "yunying",
+        "name": "运营官",
+        "workspace": "./workspace-yunying"
+      },
+      {
+        "id": "jinhualv",
+        "name": "进化官",
+        "workspace": "./workspace-jinhualv"
+      },
+      {
+        "id": "jiaoyiguan",
+        "name": "交易官",
+        "workspace": "./workspace-jiaoyiguan"
+      },
+      {
+        "id": "shequguan",
+        "name": "社区官",
+        "workspace": "./workspace-shequguan"
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": { "channel": "feishu", "accountId": "YOUR_FEISHU_APP_ID" }
+    }
+  ],
+  "gateway": {
+    "port": 3000
+  }
+}
